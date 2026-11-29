@@ -18,7 +18,7 @@ import org.springframework.test.context.ActiveProfiles;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
-    "spring.datasource.url=jdbc:h2:mem:report-kafka;MODE=PostgreSQL;DB_CLOSE_DELAY=-1"})
+    "spring.datasource.url=jdbc:h2:mem:report-kafka;MODE=MySQL;DB_CLOSE_DELAY=-1"})
 @EmbeddedKafka(partitions = 3, topics = KafkaConfig.SOURCE_TOPIC)
 @ActiveProfiles("test")
 class ReportKafkaTests {

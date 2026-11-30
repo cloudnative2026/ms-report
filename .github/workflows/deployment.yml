@@ -94,6 +94,9 @@ jobs:
 
             docker pull "$ECR_REPO:latest"
 
+            # ms-bff reaches ms-audit and ms-report by name on this network.
+            docker network inspect pedidos360 >/dev/null 2>&1 || docker network create pedidos360
+
             echo "Stopping previous container..."
 
             docker stop ms-report || true
@@ -104,6 +107,7 @@ jobs:
             docker run -d \
             --name ms-report \
             --restart unless-stopped \
+            --network pedidos360 \
             -p 8084:8084 \
             -e DB_HOST="$DB_HOST" \
             -e DB_PORT="$DB_PORT" \

@@ -4,7 +4,8 @@ KPIs / analitica de Pedidos360. Java 21 / Spring Boot y Liquibase. En produccion
 creada al arrancar); el compose general usa PostgreSQL.
 
 Consume `orders.events` (publicado por ms-orders) y mantiene una proyeccion por pedido
-(`order_fact`). Tras 3 reintentos el mensaje va a `orders.events.ms-report.DLT`.
+(`order_fact`) con 3 hilos consumidores (grupo `ms-report`). Tras 3 reintentos el mensaje va a
+`orders.events.ms-report.DLT` (3 replicas, min.insync 2); el JSON malformado o incompleto va directo.
 Los mensajes repetidos se ignoran por `eventId`.
 
 ## Ejecutar
